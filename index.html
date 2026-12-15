@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidepool · Watch neural networks evolve</title>
+<meta name="description" content="Explore a virtual reef. Inspect a swimmer’s neural network, trace its ancestors and test whether genetic diversity helps prey survive a heatwave.">
+<meta name="author" content="Harsheet Singh">
+<meta property="og:title" content="Tidepool · Watch neural networks evolve">
+<meta property="og:description" content="One reef. 72 founding swimmers. Change the environment and see which families survive.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://harsheet35.github.io/tidepool/preview.jpg">
+<meta property="og:image:alt" content="Tidepool simulation with turquoise prey and amber predators between kelp beds and coral.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="reef.css">
+<main>
+<header>
+<h1><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M3 19Q11 9 20 19T37 19M5 26Q12 17 20 26T35 26"/><circle cx="25" cy="11" r="2"/></svg>Tidepool</h1>
+<nav aria-label="Views"><button id="live" aria-pressed="true">Ecosystem</button><button id="lab" aria-pressed="false">Diversity lab</button></nav>
+<button id="guide">Field guide <span>?</span></button>
+</header>
+<section id="ocean">
+<div class="scene">
+<div class="intro"><div><h2>Watch neural networks evolve</h2>
+<p>Tap a swimmer to see its brain. Watch its descendants inherit new traits.</p></div>
+<button id="demo">▶ Watch a heatwave</button></div>
+<div class="glass">
+<canvas width="1440" height="900" id="sea" aria-label="Reef with moving prey and predators. Use the swimmer selector to inspect individuals." aria-describedby="pop"></canvas>
+<div class="top"><span id="clock"></span><span id="weather"></span></div>
+<div class="places"><span>Kelp beds</span><span>Open water</span><span>Coral reef</span></div>
+<div id="announcement" hidden></div>
+<div id="end" hidden><h2>Extinction</h2><p id="story"></p><button id="again">Restart this reef</button></div>
+</div>
+<div class="controls">
+<button id="pause">Pause</button>
+<div class="group" role="group" aria-label="Simulation speed"><button data-speed="1" aria-pressed="true">1×</button><button data-speed="5">5×</button><button data-speed="20">20×</button></div>
+<div class="spacer"></div>
+<button id="replay">▷ Replay</button>
+<button id="reset">↺ Restart</button>
+</div>
+</div>
+<aside>
+<div id="pop">
+<div class="row"><h2>Population</h2><small id="year"></small></div>
+<div class="counts"><div><i></i>Prey<b id="prey"></b></div><div><i></i>Predators<b id="hunters"></b></div></div>
+<canvas id="plot" width="600" height="148" aria-label="Prey and predators over the last two years"></canvas>
+<div class="row labels"><span id="start"></span><span>Now</span></div>
+<div class="numbers"><div>Births <b id="born"></b></div><div>Deaths <b id="dead"></b></div><div>Hunts <b id="kills"></b></div></div>
+<div id="bands"></div><div id="family"></div><div id="focus"></div>
+</div>
+<div id="events">
+<h2>Change the reef</h2>
+<p id="explain">Toggle a shock to see which families survive.</p>
+<div class="actions">
+<button id="heat" title="Reduce regrowth and increase energy costs outside coral" aria-pressed="false"><span>☀</span>Heatwave</button>
+<button id="dry" title="Stop food and poison from growing back" aria-pressed="false"><span>◌</span>Drought</button>
+<button id="flip" title="Exchange food and poison" aria-pressed="false"><span>⇄</span>Swap diet</button>
+</div>
+<p id="food"></p>
+</div>
+</aside>
+<div id="inspect">
+<div class="row"><label for="who">Inspect a swimmer</label><select id="who" aria-label="Select a swimmer"></select></div>
+<div id="traits"></div>
+<div class="analysis"><button id="tree">Family tree</button><button id="brain">Neural network</button></div>
+</div>
+<div id="foot"><div><span id="seedLabel"></span> · <button id="seed">New seed</button></div><span id="message" role="status"></span></div>
+</section>
+<section id="study" hidden>
+<small>Paired experiment · Prey survival</small>
+<h2>Does diversity protect a reef?</h2>
+<p>Start with 64 prey and 8 predators. Compare four prey genomes together with each genome alone. Count the reefs with at least one prey left after a year.</p>
+<div class="row"><button id="run">Run 10 new groups</button><button id="download">Download results</button></div>
+<progress id="progress" max="100" hidden></progress>
+<p id="source" role="status"></p>
+<div id="results"></div>
+<p id="effect"></p><button id="restore" hidden>Show original 32 groups</button>
+<details><summary>How the comparison works</summary>
+<p>For each seed, one reef starts with 16 copies of each genome. Four others each start with 64 copies of one genome. Positions, predators, food and energy match at the start. All offspring can mutate. Each reef runs with and without a heatwave from step 900 to 1,349. One year lasts 2,400 steps.</p>
+<p>The baseline gap measures the advantage under normal conditions. Subtract it from the heatwave gap to estimate the extra benefit during heat. The approximate 95% interval uses the standard error of the paired differences across seeds and a t multiplier. The matched seed group is the unit of comparison. Outcomes within a group are related. A few seeds can change the result.</p>
+</details>
+</section>
+<dialog id="lens" aria-labelledby="lensTitle">
+<div class="row"><h2 id="lensTitle">Family tree</h2><form method="dialog"><button>Close</button></form></div>
+<div id="ancestry">
+<div class="row"><select id="roots" aria-label="Founding family"></select><span id="summary"></span></div>
+<p>Each branch connects a parent to a child. Select an individual to inspect its brain.</p>
+<div id="treeWindow" tabindex="0" aria-label="Family tree, scroll to explore"><div id="branches"></div></div>
+</div>
+<div id="signals" hidden>
+<div class="row"><span id="identity"></span><button id="freeze">Pause</button></div>
+<div><svg id="network" viewBox="0 0 600 330" role="img" aria-label="Four sensory inputs feed six hidden neurons and one steering output"></svg></div>
+<div id="decision"></div>
+<p id="sense"></p>
+<p>Mint means positive, amber means negative. Line thickness shows weight magnitude. Nodes show the latest activations.</p>
+</div>
+<div class="row"><button id="alternate">Neural network</button><button id="follow">Follow in reef</button></div>
+</dialog>
+<dialog id="cinema" aria-label="Cinematic replay">
+<canvas id="film" width="1440" height="900" aria-label="Recorded simulation replay"></canvas>
+<div class="transport"><input type="range" id="scrub" min="0" value="0" aria-label="Replay position">
+<div class="row"><button id="play">Pause</button><select id="pace" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1">1×</option><option value="5">5×</option><option value="20">20×</option></select><span id="duration"></span><button id="save">Save video</button><form method="dialog"><button>Back to reef</button></form></div>
+<p id="clip" role="status"></p></div>
+</dialog>
+<dialog id="book">
+<form method="dialog"><button>Close</button></form>
+<h2>Field guide</h2>
+<p>Tap a swimmer to see its inherited traits and follow its family. A ring marks a birth and a cross marks a death. Body colour identifies the species. The strip below the chart shows the share of each founding family.</p>
+<h3>Life on the reef</h3>
+<p>Turquoise prey seek food and avoid threats. Amber predators eat prey, then need 85 steps between hunts. Each animal has its own neural network. It senses relative positions, turns, spends energy, ages and may split its energy with a mutated child.</p>
+<p>Faster movement and longer sight cost energy. Bigger bodies reach farther and turn more slowly. Higher metabolism extracts more energy from meals but increases upkeep. The pool wraps at its edges.</p>
+<h3>Inspect and replay</h3>
+<p>Family tree pauses time. Select an ancestor to see its last steering decision. Neural network tracks the selected swimmer live. If you haven’t selected anyone, it starts with a living member of the largest historical family still present.</p>
+<p>Replay preserves the current reef while you scrub through its history. Save video records from the playhead at the selected speed when your browser supports recording. Restart, New seed and page reload clear the current history.</p>
+<h3>Seasons and shocks</h3>
+<p>Each season lasts 600 steps. Kelp regrows food fastest but limits sight. Open water regrows slowest. Coral slows predators and shelters both species from heat stress. Regrowth peaks in spring and slows in winter.</p>
+<p>Heatwaves slow regrowth and raise energy use outside coral. Drought stops regrowth. Swapping diet exchanges food and poison instantly. Tap an event again to undo it. Gold chart marks show rule changes. Hunts count toward deaths.</p>
+<p><a href="survival.html">Survival experiment</a> · <a href="classic.html">Original experiment</a></p>
+</dialog>
+<footer class="credit"><span>Built by <a href="https://github.com/harsheet35">Harsheet Singh</a></span><a href="https://github.com/harsheet35/tidepool">View source on GitHub ↗</a></footer>
+</main>
+<script src="reef.js"></script>
+<script src="trials.js"></script>
+<script src="results.js"></script>
+<script src="water.js"></script>
+<script src="studio.js"></script>
+<script src="app.js"></script>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidepool · Survival</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><h1><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="20" cy="20" r="17"/><path d="M3 20Q11 10 20 20T37 20M5 27Q12 18 20 27T35 27"/><circle cx="24" cy="11" r="2"/></svg>Tidepool</h1>
+<div class="tools"><button id="pause">Pause</button><div class="speeds" role="group" aria-label="Simulation speed"><button data-rate="1" aria-pressed="true">1×</button><button data-rate="5" aria-pressed="false">5×</button><button data-rate="20" aria-pressed="false">20×</button></div><button id="reset">Restart</button></div></header>
+<section>
+<div class="tank">
+<canvas id="sea" width="1440" height="900" aria-label="Living swimmers, coloured by founding family. Select a swimmer to follow its family." aria-describedby="summary"></canvas>
+<div class="hud"><span id="state">Live</span><span id="time">00:00</span><span id="rule"></span><span id="total"></span></div><div id="banner" hidden></div>
+<div id="end" hidden><h2>Extinction</h2><p id="outcome"></p><button id="replay">Replay this seed</button></div>
+</div>
+<aside>
+<div><small>Population</small>
+<div class="metric"><strong id="alive">60</strong><span id="delta">60 founders</span></div>
+<canvas id="chart" width="600" height="168" aria-label="Population and food share over simulation time"></canvas>
+<div style="clear:both;color:#96f5df;font-size:13px">━ Alive <span style="color:#ceb5ff" id="diet"></span></div><div class="counts" id="summary"><div><b id="born">0</b>Births</div><div><b id="dead">0</b>Deaths</div><div><b id="families">60</b>Families</div></div><div id="bands"></div>
+</div>
+<div class="experiment"><h2>Can they adapt?</h2>
+<p id="hint">Wait for one family to dominate. Then turn its food into poison.</p>
+<div id="legend"></div>
+<button id="flip">Swap food & poison</button>
+<button id="dry" aria-pressed="false">Stop regrowth</button>
+<div id="status" role="status">Eaten dots grow back after 75 steps.</div>
+</div></aside>
+<div class="family"><label for="track">Follow a family</label><select id="track"><option value="">All families</option></select><span id="details">Pick a swimmer in the water.</span></div>
+</section>
+<footer><div>Seed <span id="seed">01</span> · <button id="new">New seed</button></div>
+<details><summary>How evolution works</summary><p>Each founder starts with a random neural network that steers using the nearest dots of each colour. Every step costs one energy unit. At 640 energy a swimmer splits its energy with a child that inherits a mutated brain. Swimmers die at zero energy or 1,600 steps. No new families enter.</p><p>Colour follows ancestry. Bigger swimmers have more energy. A mint ring marks birth, a coral cross marks death. The mint line counts swimmers. Purple shows food as a percentage of everything eaten in the last five seconds. Both lines start at zero and share a scale of at least 100. The chart tracks the last two simulated minutes. Gold lines mark rule changes. One simulated second is 60 steps.</p><a href="classic.html">Try the original fixed population experiment</a></details></footer>
+</main>
+<script src="pool.js"></script><script src="draw.js"></script><script src="habitat.js"></script>
+</html>

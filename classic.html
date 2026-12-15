@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidepool · Evolution lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#070e14;color:#ecf7fa;font:15px system-ui,sans-serif}
+main{width:min(1340px,94%);margin:auto;padding:30px 0}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:36px;letter-spacing:-2px;margin:0;font-weight:540}
+h1 span{color:#84e6dc}
+small,label,footer{font:12px ui-monospace,monospace;color:#a1b9c5;letter-spacing:1px}
+p{color:#acc0cd;line-height:1.55;margin:10px 0 20px}
+button{font:inherit;color:inherit;background:#142431;border:1px solid #2c4250;border-radius:9px;padding:10px 14px;cursor:pointer}
+button:hover{border-color:#8aede3}
+button[aria-pressed=true]{background:#284f59;color:#cbfffa}
+#flip{background:#b4f6e9;color:#062727;font-weight:600;width:100%;padding:14px}
+section{display:grid;grid-template-columns:minmax(0,1fr) 294px;gap:20px;align-items:start}
+canvas{display:block;width:100%}
+#sea{border:1px solid #27404d;border-radius:18px;background:radial-gradient(ellipse at 35% 35%,#0d3140,#081927 62%,#07131f)}
+aside{border:1px solid #20313e;background:#0c1721;padding:20px;border-radius:18px}
+strong{font-size:34px;font-weight:450;display:block;font-variant-numeric:tabular-nums}
+hr{border:0;border-top:1px solid #243745;margin:20px 0}
+#bar{height:3px;background:#70dccf;margin-top:12px}
+#chart{margin:8px 0}
+.controls{display:flex;gap:5px;flex-wrap:wrap}
+footer{padding:16px 0;letter-spacing:0}
+#legend{font-size:14px;margin:15px 0}
+#hint{font-size:14px;margin-bottom:14px}
+@media(max-width:900px){section{grid-template-columns:1fr}aside{display:grid;gap:15px;grid-template-columns:1fr 1fr}hr{display:none}aside>div:first-child{grid-column:1/-1}}
+@media(max-width:580px){aside{display:block}hr{display:block}h1{font-size:30px}main{padding:14px 0}button{padding:9px}}
+</style>
+<main>
+<header><h1><span>◌</span> Tidepool</h1><div class="controls"><button id="pause">Pause</button><button data-rate="1" aria-pressed="true">1×</button><button data-rate="5">5×</button><button data-rate="20">20×</button><button id="reset">Restart</button></div></header>
+<p>60 swimmers start with random brains. Can they evolve a taste for the right food?</p>
+<section>
+<div><canvas id="sea" width="1440" height="900" aria-label="Live population of swimmers competing for two colours of food"></canvas>
+<footer><span>60 swimmers · 37 weights per brain</span><span>Seed 01 · 360 steps per generation</span></footer></div>
+<aside>
+<div><div class="row"><div><small>GENERATION</small><strong id="gen">01</strong></div><div><small>LINEAGES</small><strong id="families">60</strong></div></div><div id="bar"></div></div>
+<hr>
+<div><small>LAST GENERATION</small><strong id="score">…</strong>
+<canvas id="chart" width="504" height="190" aria-label="Mean score per swimmer, last 60 generations"></canvas>
+<small id="note">Mean score per swimmer</small></div>
+<hr>
+<div><small>FOOD RULES</small><div id="legend" class="row"></div>
+<p id="hint">Let a preference evolve. Swap the food and watch the next generation struggle.</p>
+<button id="flip">Swap food & poison</button></div>
+</aside></section>
+<p>The top 14 swimmers reproduce. Three keep their brains unchanged. The rest inherit a parent’s brain with random mutations. Each colour traces a founding family.</p>
+</main>
+<script src="pool.js"></script><script src="draw.js"></script>
+<script src="view.js"></script>
+</html>
